@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>South East Mini Marathon Team 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1d3557;
+    --navy-soft: #e8eef6;
+    --accent: #2a7f62;
+    --accent-soft: #e3f2ec;
+    --pale: #f7f9fb;
+    --ink: #1f2933;
+    --muted: #52606d;
+    --line: #d9e2ec;
+    --error: #b42318;
+    --error-bg: #fdecea;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--pale);
+    line-height: 1.55;
+    font-size: 17px;
+  }
+  header {
+    background: var(--navy);
+    color: #fff;
+    padding: 36px 16px 30px;
+    text-align: center;
+  }
+  header .kicker { margin: 0 0 6px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .85rem; opacity: .85; }
+  header h1 { margin: 0 0 8px; font-size: 2rem; line-height: 1.15; font-weight: 800; }
+  header p { margin: 0; font-size: 1.05rem; }
+  nav { background: #fff; border-bottom: 1px solid var(--line); text-align: center; padding: 10px 16px; }
+  nav a { color: var(--navy); font-weight: 700; text-decoration: none; margin: 0 10px; display: inline-block; padding: 4px 0; }
+  nav a:hover { text-decoration: underline; }
+  main { max-width: 760px; margin: 0 auto; padding: 22px 16px 56px; }
+  .card { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 22px; margin-bottom: 18px; }
+  .card h2 { margin: 0 0 12px; font-size: 1.35rem; color: var(--navy); }
+  .card h3 { margin: 18px 0 8px; font-size: 1.08rem; color: var(--navy); }
+  .card p { margin: 0 0 12px; }
+  .card ul, .card ol { margin: 0 0 12px; padding-left: 22px; }
+  .card li { margin-bottom: 6px; }
+  .highlight { background: var(--accent-soft); border-left: 0; border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; }
+  .warn { background: #fff4e5; border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; }
+  table { border-collapse: collapse; width: 100%; margin: 0 0 14px; font-size: .97rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--navy-soft); }
+  .tablewrap { overflow-x: auto; }
+  .small { font-size: .92rem; color: var(--muted); }
+  a { color: var(--navy); }
+
+  /* form */
+  .field { margin-bottom: 18px; }
+  .q { display: block; font-weight: 700; margin-bottom: 6px; }
+  .opt { font-weight: 400; color: var(--muted); font-size: .9rem; }
+  input[type=text], input[type=email], input[type=date], select {
+    width: 100%; padding: 10px 11px; border: 1px solid #b6c3d1; border-radius: 7px; font: inherit; background: #fff;
+  }
+  input:focus, select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .choices label {
+    display: flex; gap: 10px; align-items: flex-start; padding: 9px 11px; margin-bottom: 6px;
+    border: 1px solid var(--line); border-radius: 7px; cursor: pointer; font-weight: 400;
+  }
+  .choices label:hover { background: var(--pale); }
+  .choices input { margin-top: 5px; accent-color: var(--navy); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .two label { margin-bottom: 0; }
+  .invalid input, .invalid select, .invalid .choices label { border-color: var(--error); }
+  .err { color: var(--error); font-size: .9rem; margin-top: 5px; display: none; }
+  .invalid .err { display: block; }
+  .team { margin-top: 10px; padding: 10px 12px; border-radius: 7px; background: var(--accent-soft); font-weight: 700; display: none; }
+  .team.bad { background: var(--error-bg); color: var(--error); }
+  .stop { background: var(--error-bg); color: var(--error); border-radius: 7px; padding: 12px; margin-top: 10px; font-weight: 600; display: none; }
+  button {
+    width: 100%; padding: 14px; font: inherit; font-weight: 700; font-size: 1.08rem;
+    color: #fff; background: var(--navy); border: 0; border-radius: 8px; cursor: pointer;
+  }
+  button:hover { filter: brightness(1.15); }
+  button:disabled { opacity: .6; cursor: wait; }
+  #formError { color: var(--error); font-weight: 700; text-align: center; margin: 10px 0 0; display: none; }
+  #done { text-align: center; }
+  .hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+  footer { text-align: center; color: var(--muted); font-size: .9rem; padding: 0 16px 32px; }
+  @media
